@@ -1,0 +1,34 @@
+# Nome del nostro workflow, apparirà nella tab "Actions" di GitHub
+name: Docker CI/CD Pipeline
+
+# Trigger: quando deve partire questo workflow?
+on:
+  push:
+    branches: [ "main" ] # Parte ogni volta che facciamo un push sul branch "main"
+
+# Jobs: l'elenco dei lavori da eseguire
+jobs:
+  build-and-push:
+    # La macchina virtuale su cui girerà il nostro job
+    runs-on: ubuntu-latest
+
+    # I passaggi (steps) che compongono il job
+    steps:
+      # 1. Scarica il codice dal nostro repository
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # 2. Esegue il login a Docker Hub
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }} # Usa i secret che abbiamo creato!
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # 3. Costruisce l'immagine Docker e la pubblica (push)
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: . # Usa il Dockerfile nella root del progetto
+          push: true # Dice all'azione di fare anche il push dopo la build
+          tags: javajockey75/simpleapi:latest # Nome dell'immagine: utente/nome:tag
