@@ -1,0 +1,32 @@
+# Qui definiamo tutti i servizi (container) che compongono la nostra applicazione
+services:
+  
+  # Il nostro primo servizio: il database PostgreSQL
+  db:
+    image: postgres:15-alpine  # Usa l'immagine ufficiale di PostgreSQL (versione 15, leggera)
+    container_name: postgres_db
+    restart: always # Riavvia sempre il container se si ferma
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=mydatabase
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Salva i dati del DB in un volume per non perderli
+    ports:
+      - "5432:5432" # Mappa la porta del DB per poterci connettere dall'esterno (opzionale)
+
+  # Il nostro secondo servizio: la Web API .NET
+  api:
+    build: .  # Dice a Compose di costruire l'immagine usando il Dockerfile in questa cartella
+    container_name: simple_api
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_CONNECTION_STRING=Host=db;Port=5432;Database=mydatabase;Username=myuser;Password=mypassword
+    depends_on:
+      - db # Dice a Compose: "Avvia l'API solo DOPO che il servizio 'db' è partito"
+
+# Definiamo i volumi che abbiamo usato
+volumes:
+  postgres_data:
