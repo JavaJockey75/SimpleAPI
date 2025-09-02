@@ -17,7 +17,7 @@ app.MapGet("/db-check", async () => {
         await using var command = dataSource.CreateCommand("SELECT 1"); // Semplice query per testare la connessione
         await command.ExecuteScalarAsync();
 
-        return Results.Ok("Database connection is successful! ✅");
+        return Results.Ok("Database connection is successful! v1.0");
     }
     catch (Exception ex)
     {
