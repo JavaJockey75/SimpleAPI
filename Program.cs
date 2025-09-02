@@ -4,7 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
 // Endpoint principale
-app.MapGet("/", () => "Hello from my first Docker container! 🐳 Now with a database connection.");
+app.MapGet("/", () => "Hello from my first Docker container! 🐳 Now with a database connection v1.0.");
 
 // Nuovo endpoint per controllare la salute del DB
 app.MapGet("/db-check", async () => {
