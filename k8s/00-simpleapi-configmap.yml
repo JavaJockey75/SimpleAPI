@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: simpleapi-config
+data:
+  # La stringa di connessione ora ha un segnaposto per la password
+  DB_CONNECTION_TEMPLATE: "Host=postgres-service;Port=5432;Database=mydatabase;Username=myuser;Password={password}"

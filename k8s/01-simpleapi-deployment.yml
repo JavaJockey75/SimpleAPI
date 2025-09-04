@@ -1,0 +1,35 @@
+# Specifica la versione dell'API di Kubernetes e il tipo di oggetto
+apiVersion: apps/v1
+kind: Deployment
+
+# Metadata: informazioni sull'oggetto (nome, etichette)
+metadata:
+  name: simpleapi-deployment
+  labels:
+    app: simpleapi
+
+# Specifica: la configurazione desiderata per questo Deployment
+spec:
+  replicas: 3 # Quante copie della nostra app vogliamo in esecuzione
+  selector:
+    matchLabels:
+      app: simpleapi # Collega questo Deployment ai Pod con questa etichetta
+  
+  # Template del Pod: descrive come devono essere creati i Pod
+  template:
+    metadata:
+      labels:
+        app: simpleapi # Applica questa etichetta ai Pod creati
+    spec:
+      containers:
+      - name: simpleapi-container
+        image: javajockey75/simpleapi:latest # L'immagine da Docker Hub!
+        ports:
+        - containerPort: 8080 # La porta su cui l'app ascolta dentro il container
+        # --- INIZIA LA MODIFICA ---
+        # Invece di 'env', usiamo 'envFrom' per caricare un intero ConfigMap
+        envFrom:
+        - configMapRef:
+            # Il nome del ConfigMap che abbiamo appena creato
+            name: simpleapi-config
+        # --- FINE DELLA MODIFICA ---

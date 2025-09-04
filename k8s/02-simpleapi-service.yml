@@ -1,0 +1,20 @@
+# Specifica la versione dell'API di Kubernetes e il tipo di oggetto
+apiVersion: v1
+kind: Service
+
+# Metadata: informazioni sull'oggetto
+metadata:
+  name: simpleapi-service
+
+# Specifica: la configurazione desiderata per questo Service
+spec:
+  # Tipo di Service: NodePort espone il servizio su una porta statica su ogni nodo del cluster.
+  # Ottimo per lo sviluppo locale.
+  type: NodePort 
+  ports:
+    - protocol: TCP
+      port: 80 # La porta su cui il Service accetta traffico
+      targetPort: 8080 # La porta a cui inoltrare il traffico (la porta del nostro container)
+      nodePort: 30007 # La porta fissa su cui accedere dall'esterno del cluster
+  selector:
+    app: simpleapi # Indirizza il traffico verso i Pod con questa etichetta
